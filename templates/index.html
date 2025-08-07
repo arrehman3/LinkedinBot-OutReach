@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YC Companies LinkedIn Outreach</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Header -->
+            <div class="col-12">
+                <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+                    <div class="container-fluid">
+                        <a class="navbar-brand" href="#">
+                            <i class="fab fa-linkedin me-2"></i>
+                            YC Companies Outreach
+                        </a>
+                        <div class="navbar-text text-white">
+                            <i class="fas fa-robot me-2"></i>
+                            Powered by Replit AI
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <!-- Search and Filters -->
+            <div class="col-12 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-search"></i>
+                                    </span>
+                                    <input type="text" id="searchInput" class="form-control" placeholder="Search companies by name, description, location, or tags...">
+                                    <button class="btn btn-primary" onclick="searchCompanies()">
+                                        Search
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <select id="statusFilter" class="form-select" onchange="filterCompanies()">
+                                    <option value="">All Status</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Companies List -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-building me-2"></i>
+                            YC Companies
+                        </h5>
+                        <span id="companyCount" class="badge bg-secondary">0 companies</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="companiesList" class="list-group list-group-flush" style="max-height: 70vh; overflow-y: auto;">
+                            <!-- Companies will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company Details and Outreach -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Company Details & Outreach
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="companyDetails" class="d-none">
+                            <div class="mb-3">
+                                <h4 id="companyName" class="text-primary"></h4>
+                                <p id="companyDescription" class="text-muted"></p>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <strong>Location:</strong>
+                                    <span id="companyLocation"></span>
+                                </div>
+                                <div class="col-6">
+                                    <strong>Founded:</strong>
+                                    <span id="companyFounded"></span>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <strong>Batch:</strong>
+                                    <span id="companyBatch"></span>
+                                </div>
+                                <div class="col-6">
+                                    <strong>Team Size:</strong>
+                                    <span id="companyTeamSize"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <strong>Founders:</strong>
+                                <span id="companyFounders"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <strong>Tags:</strong>
+                                <div id="companyTags"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <a id="companyWebsite" href="#" target="_blank" class="btn btn-outline-primary btn-sm me-2">
+                                    <i class="fas fa-globe me-1"></i>
+                                    Website
+                                </a>
+                                <a id="companyLinkedIn" href="#" target="_blank" class="btn btn-outline-primary btn-sm">
+                                    <i class="fab fa-linkedin me-1"></i>
+                                    LinkedIn
+                                </a>
+                            </div>
+
+                            <hr>
+
+                            <div class="mb-3">
+                                <button id="generateMessageBtn" class="btn btn-success w-100" onclick="generateOutreachMessage()">
+                                    <i class="fas fa-magic me-2"></i>
+                                    Generate Outreach Message
+                                </button>
+                            </div>
+
+                            <div id="messageSection" class="d-none">
+                                <div class="mb-3">
+                                    <label class="form-label"><strong>Generated Message:</strong></label>
+                                    <textarea id="generatedMessage" class="form-control" rows="6" readonly></textarea>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-primary" onclick="copyMessage()">
+                                        <i class="fas fa-copy me-1"></i>
+                                        Copy Message
+                                    </button>
+                                    <button class="btn btn-outline-primary" onclick="openLinkedIn()">
+                                        <i class="fab fa-linkedin me-1"></i>
+                                        Open LinkedIn
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="noSelection" class="text-center text-muted">
+                            <i class="fas fa-hand-pointer fa-3x mb-3"></i>
+                            <p>Select a company from the list to view details and generate outreach message</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="modal fade" id="loadingModal" tabindex="-1">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2 mb-0">Generating message...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html> 
